@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from "axios"
 import { toast } from 'react-toastify'
+import { baseUrl } from '../api'
 
 export default function Add() {
   const navigate = useNavigate()
@@ -18,7 +19,7 @@ export default function Add() {
     //const res=await axios.post()
     setIsLoading(true)
     try {
-      const res = await axios.post(`http://localhost:7000/api/expense/insert`, formData)
+      const res = await axios.post(`${baseUrl}/api/expense/insert`, formData)
       //console.log(res)
       if (res.data.success) {
         toast.success(res.data.message)
